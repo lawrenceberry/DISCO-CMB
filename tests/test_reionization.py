@@ -52,7 +52,9 @@ def _class(param, extra):
     return c
 
 
-@pytest.mark.skipif(not _cuda_available(), reason="numba-CUDA requires a CUDA GPU")
+@pytest.mark.skipif(
+    not _cuda_available(), reason="needs a CUDA GPU or modax's CPU target"
+)
 def test_power_spectra_with_reionization_match_class():
     """Unlensed TT, TE and EE D_l of a batch with z_re from 6.2 to 9.1 (tau_reio 0.04 to 0.07) against CLASS reio_camb."""
 

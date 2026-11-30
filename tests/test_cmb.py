@@ -118,11 +118,12 @@ CLASS_LMAX = 2500
 
 
 def _cuda_available() -> bool:
+    """Whether a kernel can launch here: numba-CUDA sees a GPU, or modax compiles for the CPU."""
     try:
-        from numba_cuda_mlir import cuda
+        from modax import device
 
-        return bool(cuda.is_available())
-    # Any failure, a missing driver or a broken import, means no GPU tests.
+        return bool(device.available())
+    # Any failure, a missing driver or a broken import, means no kernel tests.
     except Exception:  # noqa: BLE001
         return False
 
@@ -306,7 +307,9 @@ def test_projection_reproduces_the_bessel_transfer_of_a_delta_source():
     )
 
 
-@pytest.mark.skipif(not _cuda_available(), reason="numba-CUDA requires a CUDA GPU")
+@pytest.mark.skipif(
+    not _cuda_available(), reason="needs a CUDA GPU or modax's CPU target"
+)
 @pytest.mark.parametrize("n_cosmologies", BATCH_SIZE_CASES)
 def test_power_spectra_match_class(n_cosmologies, benchmark):
     """Batched unlensed scalar TT, TE and EE ``D_ell`` vs CLASS, timed fresh over the batch size."""
@@ -362,7 +365,9 @@ MASSIVE_DL_GATE = 1.0e-2
 """TT gate with massive neutrinos: three momentum bins against CLASS's full ncdm quadrature."""
 
 
-@pytest.mark.skipif(not _cuda_available(), reason="numba-CUDA requires a CUDA GPU")
+@pytest.mark.skipif(
+    not _cuda_available(), reason="needs a CUDA GPU or modax's CPU target"
+)
 def test_power_spectra_match_class_with_massive_neutrinos():
     """Unlensed TT, TE and EE with one massive neutrino against CLASS.
 
@@ -413,7 +418,9 @@ def _kernel_builds() -> int:
     )
 
 
-@pytest.mark.skipif(not _cuda_available(), reason="numba-CUDA requires a CUDA GPU")
+@pytest.mark.skipif(
+    not _cuda_available(), reason="needs a CUDA GPU or modax's CPU target"
+)
 def test_power_spectra_successive_batches(benchmark):
     """One compile, then four fresh batches of 128 cosmologies at the cost of four single ones.
 
@@ -505,7 +512,9 @@ def test_power_spectra_successive_batches(benchmark):
         )
 
 
-@pytest.mark.skipif(not _cuda_available(), reason="numba-CUDA requires a CUDA GPU")
+@pytest.mark.skipif(
+    not _cuda_available(), reason="needs a CUDA GPU or modax's CPU target"
+)
 def test_power_spectra_derivatives(benchmark):
     """Time and check dD_l/d(background densities) of TT, TE and EE by forward sensitivity.
 

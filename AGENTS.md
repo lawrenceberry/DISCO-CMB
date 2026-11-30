@@ -170,7 +170,16 @@ by the variable `GPU_RUNNER` (else `ubuntu-latest`, where the GPU tests
 skip) and writes `discocmb-coverage.json` to the gist `COVERAGE_GIST_ID`
 with the secret `GIST_TOKEN`.
 
-The tests need a CUDA GPU and `classy` for the CLASS references; host-only:
+The package has no device code of its own: on modax's CPU target
+(`MODAX_TARGET=cpu JAX_PLATFORMS=cpu`, with DISCO-EB's and modax's `cpu-amd`
+branches until a release carries them, and numba 0.61 for the solver's
+Enzyme derivatives, as DISCO-EB's AGENTS.md sets up) the solve runs on
+every core in single precision, as on a GPU, and the rest in JAX on the
+CPU. The kernel tests run there too, `_cuda_available` asking
+`modax.device.available()`.
+
+The tests need a CUDA GPU or that CPU target, and `classy` for the CLASS
+references; host-only:
 `tests/test_boundary.py`, `tests/test_lensing.py::test_lensed_spectra_match_class_convolution`,
 `tests/test_cmb.py::test_projection_reproduces_the_bessel_transfer_of_a_delta_source`,
 `::test_sources_come_from_the_component_model` and

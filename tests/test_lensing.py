@@ -30,11 +30,12 @@ LENSED = ("tt", "te", "ee", "bb")
 
 
 def _cuda_available() -> bool:
+    """Whether a kernel can launch here: numba-CUDA sees a GPU, or modax compiles for the CPU."""
     try:
-        from numba_cuda_mlir import cuda
+        from modax import device
 
-        return bool(cuda.is_available())
-    # Any failure, a missing driver or a broken import, means no GPU tests.
+        return bool(device.available())
+    # Any failure, a missing driver or a broken import, means no kernel tests.
     except Exception:  # noqa: BLE001
         return False
 
@@ -136,7 +137,9 @@ L_CHECK = 2500
 GATE = 5.0e-3
 
 
-@pytest.mark.skipif(not _cuda_available(), reason="numba-CUDA requires a CUDA GPU")
+@pytest.mark.skipif(
+    not _cuda_available(), reason="needs a CUDA GPU or modax's CPU target"
+)
 def test_spectra_match_class():
     """Unlensed, lensed and lensing potential spectra of two cosmologies against CLASS to l = 2500."""
 
