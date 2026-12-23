@@ -178,6 +178,12 @@ every core in single precision, as on a GPU, and the rest in JAX on the
 CPU. The kernel tests run there too, `_cuda_available` asking
 `modax.device.available()`.
 
+The same branches carry modax's HIP target for AMD GPUs
+(`MODAX_TARGET=hip`). With no device code here there is nothing to port:
+DISCO-EB's solve compiles through `numba.hip` in single precision, and the
+projection and lensing are JAX. The test suite passes on an MI300X
+(`gfx942`), second derivatives included.
+
 The tests need a CUDA GPU or that CPU target, and `classy` for the CLASS
 references; host-only:
 `tests/test_boundary.py`, `tests/test_lensing.py::test_lensed_spectra_match_class_convolution`,

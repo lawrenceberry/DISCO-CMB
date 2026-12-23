@@ -60,6 +60,8 @@ pip install disco-cmb "numba==0.61.2" "llvmlite==0.44.0" "numpy<2.3"
 export MODAX_TARGET=cpu JAX_PLATFORMS=cpu   # beside an installed CUDA stack
 ```
 
+AMD GPUs go through modax's HIP target (`MODAX_TARGET=hip`), in single precision too. The test suite passes on an MI300X.
+
 <!-- end:install -->
 
 ## Quickstart
